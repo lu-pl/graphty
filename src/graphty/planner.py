@@ -203,13 +203,13 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
             return self.lazy_frame
 
         model_info: ModelInfo = self.model_registry[self.model]
-        group_by: str | None = model_info.group_by
+        group_by: tuple[str, ...] | None = model_info.group_by
 
         if group_by is None:
             exprs: list[pl.Expr] = list(self._compile_exprs(model=self.model))
             return self.lazy_frame.select(*exprs) if exprs else self.lazy_frame
 
-        return self.lazy_frame.group_by(group_by, maintain_order=True).agg(
+        return self.lazy_frame.group_by(*group_by, maintain_order=True).agg(
             *self._compile_exprs(model=self.model, group_context=True),
         )
 
@@ -221,17 +221,21 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
         self, model: type[BaseModel], group_context: bool = False
     ) -> Iterator[pl.Expr]:
         model_info: ModelInfo = self.model_registry[model]
-        group_by: str | None = model_info.group_by
+        group_by: tuple[str, ...] | None = model_info.group_by
 
         for field_name, field_info in model.model_fields.items():
-            if (model_info.alias_map[field_name] == group_by) and group_context:
+            if (
+                group_context
+                and group_by is not None
+                and model_info.alias_map[field_name] in group_by
+            ):
                 continue
 
             if get_metadata(field_info=field_info, cls=Opaque) is not None:
                 expr = pl.struct(self._base_cols).alias(field_name)
                 yield (
-                    expr.implode().over(group_by)
-                    if group_by and not group_context
+                    expr.implode().over(partition_by=group_by)
+                    if group_by is not None and not group_context
                     else expr
                 )
                 continue
@@ -262,7 +266,7 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
                 yield expr if not group_context else reduction(expr)
 
             elif is_parametrized_list_static_type(annotation):
-                if model_info.group_by is None:
+                if group_by is None:
                     raise MissingGroupByError(model=model_info.model)
 
                 item_annotation: TypeForm
@@ -295,7 +299,7 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
                 yield (
                     expr
                     if group_context
-                    else expr.implode().over(partition_by=model_info.group_by)
+                    else expr.implode().over(partition_by=group_by)
                 )
 
             else:
@@ -303,17 +307,13 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
                 if dealiased_field_name not in self._base_cols:
                     continue
 
-                if model_info.group_by is None:
+                if group_by is None:
                     yield pl.col(dealiased_field_name)
                 else:
                     reduction: Aggregation = aggregation or Reduce()
                     expr: pl.Expr = reduction(pl.col(dealiased_field_name))
 
-                    yield (
-                        expr
-                        if group_context
-                        else expr.over(partition_by=model_info.group_by)
-                    )
+                    yield expr if group_context else expr.over(partition_by=group_by)
 
     def _build_model_struct(self, model: type[BaseModel]) -> pl.Expr:
         exprs: list[pl.Expr] = list(self._compile_exprs(model))

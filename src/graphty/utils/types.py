@@ -1,10 +1,11 @@
+from collections.abc import Sequence
 from typing import NotRequired
 
 from pydantic import ConfigDict as PydanticConfigDict
 
 
 class ConfigDict(PydanticConfigDict):
-    group_by: NotRequired[str]
+    group_by: NotRequired[str | Sequence[str]]
 
 
 class Opaque:

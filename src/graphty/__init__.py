@@ -6,6 +6,9 @@ from graphty.utils.alias_map import AliasMap as AliasMap
 from graphty.utils.exceptions import (
     GroupByColumnNotFoundError as GroupByColumnNotFoundError,
 )
+from graphty.utils.exceptions import (
+    InvalidCompositeGroupByError as InvalidCompositeGroupByError,
+)
 from graphty.utils.exceptions import InvalidGroupByError as InvalidGroupByError
 from graphty.utils.exceptions import (
     MissingDiscriminatorError as MissingDiscriminatorError,
