@@ -131,5 +131,6 @@ Models can nest and aggregate other models to any depth: every code path in `gra
 
 !!! tip "`graphty`'s `ConfigDict`"
 
-    `graphty.ConfigDict` is Pydantic's `ConfigDict` with one extra key, `group_by`.
+    `graphty.ConfigDict` is Pydantic's `ConfigDict` with one extra key, `group_by`,
+    which takes a field name or a sequence of field names for [composite key](https://en.wikipedia.org/wiki/Composite_key) grouping.
     Every other Pydantic config option works as usual.
