@@ -30,6 +30,29 @@ class InvalidGroupByError(Exception):
         )
 
 
+class InvalidCompositeGroupByError(Exception):
+    def __init__(
+        self,
+        model: type[BaseModel],
+        group_by_value: tuple[str, ...],
+        group_by_columns: tuple[str, ...],
+    ) -> None:
+        self.model = model
+        self.group_by_value = group_by_value
+        self.group_by_columns = group_by_columns
+
+        super().__init__(model, group_by_value, group_by_columns)
+
+    def __str__(self) -> str:
+        return (
+            f"Invalid composite grouping key {list(self.group_by_value)} "
+            f"for '{self.model.__name__}' "
+            f"(alias-resolved: {list(self.group_by_columns)}). "
+            "Composite grouping keys must be non-empty "
+            "and resolve to distinct columns."
+        )
+
+
 class GroupByColumnNotFoundError(Exception):
     def __init__(
         self,
