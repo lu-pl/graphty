@@ -8,6 +8,7 @@ from typing import NamedTuple, cast
 import pytest
 from graphty.utils.exceptions import (
     GroupByColumnNotFoundError,
+    InvalidCompositeGroupByError,
     InvalidGroupByError,
     MissingDiscriminatorError,
     MissingGroupByError,
@@ -41,6 +42,16 @@ params: list[ExceptionTestParameter] = [
         exception=InvalidGroupByError(model=Model1, group_by_value="y"),
         expected_message=snapshot(
             "Invalid grouping key 'y' for 'Model1'. Grouping keys must reference scalar model fields."
+        ),
+    ),
+    ExceptionTestParameter(
+        exception=InvalidCompositeGroupByError(
+            model=Model1,
+            group_by_value=("x", "y"),
+            group_by_columns=("a", "a"),
+        ),
+        expected_message=snapshot(
+            "Invalid composite grouping key ['x', 'y'] for 'Model1' (alias-resolved: ['a', 'a']). Composite grouping keys must be non-empty and resolve to distinct columns."
         ),
     ),
     ExceptionTestParameter(
