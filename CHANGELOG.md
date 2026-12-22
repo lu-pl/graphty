@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/lu-pl/graphty/compare/v0.9.0...v0.9.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **planner:** use dealiased field name for all planner code paths ([8e34f50](https://github.com/lu-pl/graphty/commit/8e34f50226ca72ab656299b6087b5bb8b6d6c2bb))
+
 ## [0.9.0](https://github.com/lu-pl/graphty/compare/v0.8.0...v0.9.0) (2026-11-30)
 
 
