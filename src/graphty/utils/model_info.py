@@ -18,6 +18,10 @@ class ModelInfo[TModel: type[BaseModel]]:
         return AliasMap(model=self.model, projection=self.base_cols)
 
     @cached_property
+    def unprojected_alias_map(self) -> AliasMap:
+        return AliasMap(model=self.model)
+
+    @cached_property
     def model_projection(self) -> set[str]:
         return {
             self.alias_map[field_name]
