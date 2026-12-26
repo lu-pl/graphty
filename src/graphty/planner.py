@@ -224,13 +224,10 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
         group_by: str | None = model_info.group_by
 
         for field_name, field_info in model.model_fields.items():
-            dealiased_field_name: str = model_info.alias_map[field_name]
-
-            if (dealiased_field_name == group_by) and group_context:
-                continue
-
             if get_metadata(field_info=field_info, cls=Opaque) is not None:
-                expr = pl.struct(self._base_cols).alias(dealiased_field_name)
+                expr = pl.struct(self._base_cols).alias(
+                    model_info.unprojected_alias_map[field_name]
+                )
                 yield (
                     expr.implode().over(group_by)
                     if group_by and not group_context
@@ -245,7 +242,7 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
 
             if is_pydantic_model_static_type(annotation):
                 expr: pl.Expr = self._build_model_struct(annotation).alias(
-                    dealiased_field_name
+                    model_info.unprojected_alias_map[field_name]
                 )
                 reduction: Aggregation = aggregation or Reduce()
                 yield expr if not group_context else reduction(expr)
@@ -260,7 +257,7 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
                         planner=self,
                     )
                     .compute_model_expr()
-                    .alias(dealiased_field_name)
+                    .alias(model_info.unprojected_alias_map[field_name])
                 )
                 reduction: Aggregation = aggregation or Reduce()
                 yield expr if not group_context else reduction(expr)
@@ -274,7 +271,7 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
 
                 if is_pydantic_model_static_type(item_annotation):
                     inner: pl.Expr = self._build_model_struct(item_annotation).alias(
-                        dealiased_field_name
+                        model_info.unprojected_alias_map[field_name]
                     )
                 elif is_pydantic_model_union_static_type(item_annotation):
                     inner: pl.Expr = (
@@ -284,9 +281,10 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
                             planner=self,
                         )
                         .compute_model_expr()
-                        .alias(dealiased_field_name)
+                        .alias(model_info.unprojected_alias_map[field_name])
                     )
                 else:
+                    dealiased_field_name: str = model_info.alias_map[field_name]
                     if dealiased_field_name not in self._base_cols:
                         continue
 
@@ -302,7 +300,12 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
                 )
 
             else:
+                dealiased_field_name: str = model_info.alias_map[field_name]
                 if dealiased_field_name not in self._base_cols:
+                    continue
+
+                # Skip for top level grouping; group_by auto-assigns grouping column
+                if (dealiased_field_name == group_by) and group_context:
                     continue
 
                 if model_info.group_by is None:
