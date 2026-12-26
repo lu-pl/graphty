@@ -30,7 +30,8 @@ class Collect(Aggregation):
 
     def __iter__(self) -> Iterator[Callable[[pl.Expr], pl.Expr]]:
         if self.unique:
-            yield lambda expr: expr.unique()
+            # Without maintain_order, Polars may return unique values in any order.
+            yield lambda expr: expr.unique(maintain_order=True)
         if self.drop_nulls:
             yield lambda expr: expr.drop_nulls()
 
