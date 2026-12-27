@@ -11,6 +11,7 @@ from typing import (
 )
 
 import polars as pl
+from polars.expr.meta import ExprMetaNameSpace
 from pydantic import BaseModel, Discriminator, Tag
 from pydantic.fields import FieldInfo
 from typing_extensions import TypeForm, get_annotations
@@ -218,6 +219,16 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
         return set(self.lazy_frame.collect_schema().names())
 
     def _compile_exprs(
+        self, model: type[BaseModel], group_context: bool = False
+    ) -> Iterator[pl.Expr]:
+        # structural pl.Expr deduplication over pl.Expr.meta
+        exprs: dict[ExprMetaNameSpace, pl.Expr] = {
+            expr.meta: expr
+            for expr in self._generate_exprs(model=model, group_context=group_context)
+        }
+        return iter(exprs.values())
+
+    def _generate_exprs(
         self, model: type[BaseModel], group_context: bool = False
     ) -> Iterator[pl.Expr]:
         model_info: ModelInfo = self.model_registry[model]
