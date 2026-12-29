@@ -207,7 +207,7 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
         group_by: str | None = model_info.group_by
 
         if group_by is None:
-            exprs: list[pl.Expr] = list(self._compile_exprs(model=self.model))
+            exprs: list[pl.Expr] = self._compile_exprs(model=self.model)
             return self.lazy_frame.select(*exprs) if exprs else self.lazy_frame
 
         return self.lazy_frame.group_by(group_by, maintain_order=True).agg(
@@ -220,13 +220,13 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
 
     def _compile_exprs(
         self, model: type[BaseModel], group_context: bool = False
-    ) -> Iterator[pl.Expr]:
+    ) -> list[pl.Expr]:
         # structural pl.Expr deduplication over pl.Expr.meta
         exprs: dict[ExprMetaNameSpace, pl.Expr] = {
             expr.meta: expr
             for expr in self._generate_exprs(model=model, group_context=group_context)
         }
-        return iter(exprs.values())
+        return list(exprs.values())
 
     def _generate_exprs(
         self, model: type[BaseModel], group_context: bool = False
@@ -332,5 +332,5 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
                     )
 
     def _build_model_struct(self, model: type[BaseModel]) -> pl.Expr:
-        exprs: list[pl.Expr] = list(self._compile_exprs(model))
+        exprs: list[pl.Expr] = self._compile_exprs(model=model)
         return pl.struct(exprs if exprs else self._base_cols)
