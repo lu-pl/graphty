@@ -1,6 +1,6 @@
 [project]
 name = "kipferl"
-version = "0.10.0"
+version = "0.11.0"
 description = "Roll flat tabular data into Pydantic models."
 readme = "README.md"
 authors = [
