@@ -4,7 +4,7 @@ import re
 from typing import Literal, NamedTuple
 
 import pytest
-from graphty import ConfigDict, GroupByColumnNotFoundError, ModelMaterializer
+from kipferl import ConfigDict, GroupByColumnNotFoundError, ModelMaterializer
 from pydantic import AliasChoices, BaseModel, Field
 
 data: list[dict[str, object]] = [

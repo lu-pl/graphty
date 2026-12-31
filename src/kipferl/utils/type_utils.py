@@ -53,7 +53,7 @@ def is_structured_field_static_type(type_form: TypeForm) -> bool:
     """Check if type_form denotes a structured field type.
 
     A structured field type is a type that triggers a recursion
-    and/or aggregation code path in the GraphTy planner.
+    and/or aggregation code path in the kipferl planner.
     """
     return any(
         predicate(type_form)

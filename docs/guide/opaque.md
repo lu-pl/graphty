@@ -1,14 +1,14 @@
 # Opaque fields
 
 Sometimes a field needs logic that doesn't fit the declarative model: combining several
-columns, parsing a format, calling a lookup. Mark it `Opaque` and `graphty` steps aside.
+columns, parsing a format, calling a lookup. Mark it `Opaque` and `kipferl` steps aside.
 The field receives the **whole raw row** as a dict, and a Pydantic `before` validator can
 build the value in Python.
 
 ```python hl_lines="7"
 from typing import Annotated
 from pydantic import field_validator
-from graphty import Opaque
+from kipferl import Opaque
 
 class Book(BaseModel):
     title: str

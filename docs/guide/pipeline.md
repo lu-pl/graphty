@@ -21,7 +21,7 @@ flowchart LR
 ## Input data
 
 `data` accepts anything Polars can turn into a frame: a list of dicts, a dict of columns,
-a `pl.DataFrame`, and so on. A `pl.LazyFrame` is used as-is, so `graphty`'s plan is simply
+a `pl.DataFrame`, and so on. A `pl.LazyFrame` is used as-is, so `kipferl`'s plan is simply
 added on top of your existing lazy query, for example a lazily scanned file:
 
 ```python
@@ -31,7 +31,7 @@ authors = ModelMaterializer(model=Author, data=lazy_rows).generate_models()
 
 ## Looking under the hood
 
-`plan()` shows exactly what `graphty` compiled from your models: one `group_by`/`agg`
+`plan()` shows exactly what `kipferl` compiled from your models: one `group_by`/`agg`
 with nested struct expressions, and no Python loops.
 
 ```python
@@ -71,5 +71,5 @@ a model fails to validate:
 import logging
 
 logging.basicConfig()
-logging.getLogger("graphty").setLevel(logging.DEBUG)
+logging.getLogger("kipferl").setLevel(logging.DEBUG)
 ```

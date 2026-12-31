@@ -1,6 +1,6 @@
 import polars as pl
 import pytest
-from graphty import ConfigDict, ModelMaterializer
+from kipferl import ConfigDict, ModelMaterializer
 from pydantic import BaseModel
 
 

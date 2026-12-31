@@ -3,7 +3,7 @@ from typing import Annotated
 
 import polars as pl
 import pytest
-from graphty import Aggregation, ConfigDict, ModelMaterializer
+from kipferl import Aggregation, ConfigDict, ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import BaseModel
 
@@ -32,7 +32,7 @@ concatenate_data = [
     {"x": 1, "string": "hello"},
     {"x": 1, "string": "world"},
     {"x": 2, "string": "hello"},
-    {"x": 2, "string": "graphty"},
+    {"x": 2, "string": "kipferl"},
 ]
 
 
@@ -70,10 +70,10 @@ params: list[Parameter] = [
         model=ConcatenateModel,
         data=concatenate_data,
         bindings=snapshot(
-            [{"x": 1, "string": "hello, world"}, {"x": 2, "string": "hello, graphty"}]
+            [{"x": 1, "string": "hello, world"}, {"x": 2, "string": "hello, kipferl"}]
         ),
         model_dump=snapshot(
-            [{"x": 1, "string": "hello, world"}, {"x": 2, "string": "hello, graphty"}]
+            [{"x": 1, "string": "hello, world"}, {"x": 2, "string": "hello, kipferl"}]
         ),
     ),
 ]

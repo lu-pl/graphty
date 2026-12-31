@@ -2,24 +2,24 @@
 
 ## Installation
 
-`graphty` requires Python 3.12 or newer and is available on [PyPI](https://pypi.org/project/graphty/).
+`kipferl` requires Python 3.12 or newer and is available on [PyPI](https://pypi.org/project/kipferl/).
 
 === "uv"
 
     ```bash
-    uv add graphty
+    uv add kipferl
     ```
 
 === "pip"
 
     ```bash
-    pip install graphty
+    pip install kipferl
     ```
 
 === "poetry"
 
     ```bash
-    poetry add graphty
+    poetry add kipferl
     ```
 
 ## Your first model
@@ -39,7 +39,7 @@ The simplest case is a single model for a point:
 ```python
 from collections.abc import Iterator
 
-from graphty import ModelMaterializer
+from kipferl import ModelMaterializer
 from pydantic import BaseModel
 
 class Point(BaseModel):
@@ -59,7 +59,7 @@ This yields one `Point` per row:
 [Point(x=0.0, y=0.0), Point(x=1.0, y=0.0), Point(x=0.5, y=1.0)]
 ```
 
-Admittedly, there is not much for `graphty` to do here yet: the result is the same as calling
+Admittedly, there is not much for `kipferl` to do here yet: the result is the same as calling
 `Point.model_validate` on every row. Things get interesting once models are nested and aggregated.
 
 ## Nesting and aggregation
@@ -83,7 +83,7 @@ A polygon is a named list of points. So `Point` becomes a nested model inside a 
 ```python hl_lines="6 9"
 from collections.abc import Iterator
 
-from graphty import ConfigDict
+from kipferl import ConfigDict
 
 class Polygon(BaseModel):
     model_config = ConfigDict(group_by="name")
@@ -97,11 +97,11 @@ polygons: Iterator[Polygon] = ModelMaterializer(
 ).generate_models()
 ```
 
-The two highlighted lines are all `graphty` needs:
+The two highlighted lines are all `kipferl` needs:
 
 - `vertices: list[Point]` is an **aggregation target**: every row of a polygon becomes a `Point` in this list.
-  `Point` is a model itself, so `graphty` builds it from the row's `x` and `y` columns.
-- `group_by="name"` tells `graphty` **which column identifies a polygon**. Any model with a `list` field needs one.
+  `Point` is a model itself, so `kipferl` builds it from the row's `x` and `y` columns.
+- `group_by="name"` tells `kipferl` **which column identifies a polygon**. Any model with a `list` field needs one.
 
 This time, the result is a stream of validated `Polygon` instances. Serialized to JSON, they look like this:
 
@@ -127,9 +127,9 @@ This time, the result is a stream of validated `Polygon` instances. Serialized t
 ]
 ```
 
-Models can nest and aggregate other models to any depth: every code path in `graphty` is recursive.
+Models can nest and aggregate other models to any depth: every code path in `kipferl` is recursive.
 
-!!! tip "`graphty`'s `ConfigDict`"
+!!! tip "`kipferl`'s `ConfigDict`"
 
-    `graphty.ConfigDict` is Pydantic's `ConfigDict` with one extra key, `group_by`.
+    `kipferl.ConfigDict` is Pydantic's `ConfigDict` with one extra key, `group_by`.
     Every other Pydantic config option works as usual.

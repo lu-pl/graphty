@@ -1,7 +1,7 @@
 # Aliases
 
 Column names in the source data rarely match the field names you want in your API.
-`graphty` respects Pydantic's **validation aliases**, so you map columns to fields exactly as
+`kipferl` respects Pydantic's **validation aliases**, so you map columns to fields exactly as
 you would with plain Pydantic.
 
 ## Simple aliases
@@ -14,12 +14,12 @@ class Author(BaseModel):
     works: list[Work]
 ```
 
-`group_by` and the planner work with **field names**. `graphty` resolves the alias to the
+`group_by` and the planner work with **field names**. `kipferl` resolves the alias to the
 column behind it.
 
 ## Alias choices
 
-`AliasChoices` lets one model accept data from differently named sources. `graphty` picks the
+`AliasChoices` lets one model accept data from differently named sources. `kipferl` picks the
 **first** choice that exists as a column:
 
 ```python
@@ -34,7 +34,7 @@ class Resource(BaseModel):
 [Resource(name='x')]
 ```
 
-If none of the choices is present, `graphty` raises an
+If none of the choices is present, `kipferl` raises an
 [`AliasResolutionError`](errors.md#aliasresolutionerror) that tells you what it looked for.
 
 ## Validating by name
@@ -56,7 +56,7 @@ class Resource(BaseModel):
 
 ## Limitations
 
-- `AliasPath` is not supported. Nested paths make no sense for flat rows, so `graphty`
+- `AliasPath` is not supported. Nested paths make no sense for flat rows, so `kipferl`
   raises `NotImplementedError`.
 - The deprecated `populate_by_name` flag is rejected. Use `validate_by_name` /
   `validate_by_alias` (Pydantic ≥ 2.11) instead.

@@ -6,15 +6,15 @@ hide:
 
 <div class="gt-hero" markdown>
 
-<img class="gt-hero__logo" src="assets/graphty-wordmark.svg" alt="Graph[T]">
+<p class="gt-hero__name">kipferl 🥐</p>
 
 # Flat tables in. Typed object graphs out.
 
-`graphty` turns flat rows from SQL, SPARQL, CSV or any dataframe into nested, validated [Pydantic](https://docs.pydantic.dev) objects.
+`kipferl` turns flat rows from SQL, SPARQL, CSV or any dataframe into nested, validated [Pydantic](https://docs.pydantic.dev) objects.
 
-You describe the shape, `graphty` builds it.
+You describe the shape, `kipferl` builds it.
 
-[Why `graphty`?](why.md){ .md-button .md-button--primary }
+[Why `kipferl`?](why.md){ .md-button .md-button--primary }
 [Get started](getting-started.md){ .md-button }
 
 </div>
@@ -29,7 +29,7 @@ You describe the shape, `graphty` builds it.
 import json
 
 from pydantic import BaseModel
-from graphty import ConfigDict, ModelMaterializer
+from kipferl import ConfigDict, ModelMaterializer
 
 
 rows = [

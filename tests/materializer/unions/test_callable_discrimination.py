@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Annotated, Any, Literal, Optional, Union
 
 import pytest
-from graphty import ConfigDict, ModelMaterializer
+from kipferl import ConfigDict, ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import BaseModel, Discriminator, Field, Tag
 

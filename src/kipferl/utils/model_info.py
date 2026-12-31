@@ -3,9 +3,9 @@ from functools import cached_property
 
 from pydantic import BaseModel
 
-from graphty.utils.alias_map import AliasMap
-from graphty.utils.exceptions import GroupByColumnNotFoundError, InvalidGroupByError
-from graphty.utils.type_utils import is_structured_field_static_type
+from kipferl.utils.alias_map import AliasMap
+from kipferl.utils.exceptions import GroupByColumnNotFoundError, InvalidGroupByError
+from kipferl.utils.type_utils import is_structured_field_static_type
 
 
 class ModelInfo[TModel: type[BaseModel]]:

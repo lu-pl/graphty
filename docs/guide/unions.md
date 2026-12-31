@@ -3,12 +3,12 @@
 Real data is often polymorphic: some rows describe cats, some dogs; some payments use cards,
 others bank transfers. Pydantic models this with
 [discriminated unions](https://docs.pydantic.dev/latest/concepts/unions/#discriminated-unions),
-and `graphty` supports them directly. The dispatch happens **inside the Polars query plan**,
+and `kipferl` supports them directly. The dispatch happens **inside the Polars query plan**,
 so every row is shaped for the right model before validation.
 
 !!! warning "Model unions must be discriminated"
 
-    A union of several models needs a discriminator, otherwise `graphty` can't tell which model
+    A union of several models needs a discriminator, otherwise `kipferl` can't tell which model
     a row belongs to and raises a [`MissingDiscriminatorError`](errors.md#missingdiscriminatorerror).
 
 ## String discriminators
@@ -55,7 +55,7 @@ Multi-value literals such as `Literal["reptile", "lizard"]` and every union spel
 ## Callable discriminators
 
 When no single column decides the type, use a callable `Discriminator` with `Tag`ged
-members. `graphty` calls it with each row:
+members. `kipferl` calls it with each row:
 
 ```python
 from typing import Any

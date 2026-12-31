@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import Annotated, Literal, Union
 
 import pytest
-from graphty import ConfigDict, ModelMaterializer
+from kipferl import ConfigDict, ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import BaseModel, Field
 

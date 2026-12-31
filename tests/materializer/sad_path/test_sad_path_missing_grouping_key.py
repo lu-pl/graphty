@@ -3,7 +3,7 @@
 from typing import NamedTuple
 
 import pytest
-from graphty import MissingGroupByError, ModelMaterializer
+from kipferl import MissingGroupByError, ModelMaterializer
 from pydantic import BaseModel
 
 

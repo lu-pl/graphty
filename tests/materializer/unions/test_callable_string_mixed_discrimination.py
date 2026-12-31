@@ -4,7 +4,7 @@ Covers:
 - Callable discriminated union where one tag point to simple model
   and another points to a nested str discriminated union.
 - Bug fix in commit 56888aebda7ff43e2fe2ba5b9e0f25f1e4aeb83b;
-  the bug described in https://github.com/lu-pl/graphty/issues/63 needs three conditions:
+  the bug described in https://github.com/lu-pl/kipferl/issues/63 needs three conditions:
   A top-level callable-discriminated union with a nested union member and a simple model member.
 - Discrimnated union model aggregation (top-level + nested union aggregation)
 """
@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Annotated, Any, Literal
 
 import pytest
-from graphty import ConfigDict, ModelMaterializer
+from kipferl import ConfigDict, ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import BaseModel, Discriminator, Field, Tag
 

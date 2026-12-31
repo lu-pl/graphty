@@ -11,7 +11,7 @@ class Opaque:
     """Type for marking a field as opaque to the planner.
 
     For Pydantic fields typed with `Annotated[<type>, Opaque()]`,
-    the GraphTy planner will forward the entire projection as a pl.Struct
+    the kipferl planner will forward the entire projection as a pl.Struct
     and otherwise ignore that field.
 
     Disengaging the planner for a field with `Opaque`

@@ -3,7 +3,7 @@
 from typing import Annotated, Literal, NamedTuple
 
 import pytest
-from graphty import ConfigDict, DuplicateOutputNameError, ModelMaterializer, Reduce
+from kipferl import ConfigDict, DuplicateOutputNameError, ModelMaterializer, Reduce
 from pydantic import BaseModel, Field
 
 data: list[dict[str, object]] = [
