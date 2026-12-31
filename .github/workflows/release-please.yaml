@@ -16,5 +16,5 @@ jobs:
       - uses: googleapis/release-please-action@v3
         with:
           release-type: python
-          package-name: sparqlx
+          package-name: kipferl
           bump-minor-pre-major: true
