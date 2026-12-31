@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.10.0](https://github.com/lu-pl/graphty/compare/v0.9.0...v0.10.0) (2026-12-31)
+
+
+### Features
+
+* **planner:** add support for model fields sharing a binding ([830d67e](https://github.com/lu-pl/graphty/commit/830d67ed135aecd339180dcf1b9934a8fdaa0e1a))
+* **planner:** implement unsatisfiable models check at planning time ([fb161c8](https://github.com/lu-pl/graphty/commit/fb161c850afdc3894c5b86a57b1dd195e62e0208))
+
+
+### Bug Fixes
+
+* **aggregation:** maintain first-occurrence order in Collect ([f91f77b](https://github.com/lu-pl/graphty/commit/f91f77b86e49e2f64a6ad41949caa88ed7bf465a))
+* **planner:** add unprojected AliasMap for structured field aliasing ([4990739](https://github.com/lu-pl/graphty/commit/4990739a2665e159e14de2afb762cbffdbde1138))
+* **planner:** use dealiased field name for all planner code paths ([8e34f50](https://github.com/lu-pl/graphty/commit/8e34f50226ca72ab656299b6087b5bb8b6d6c2bb))
+
 ## [0.9.0](https://github.com/lu-pl/graphty/compare/v0.8.0...v0.9.0) (2026-11-30)
 
 
