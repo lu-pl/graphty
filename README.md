@@ -1,5 +1,7 @@
 # kipferl 🥐
 
+*Roll flat data dough into a typical shape.*
+
 ![tests](https://github.com/lu-pl/kipferl/actions/workflows/tests.yaml/badge.svg)
 [![coverage](https://coveralls.io/repos/github/lu-pl/kipferl/badge.svg?branch=main&kill_cache=1)](https://coveralls.io/github/lu-pl/kipferl?branch=main)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -7,7 +9,7 @@
 [![docs](https://img.shields.io/badge/docs-lu--pl.github.io%2Fkipferl-643cdb)](https://lu-pl.github.io/kipferl/)
 
 
-`kipferl` is a Python library for materializing [Pydantic](https://github.com/pydantic/pydantic) object graphs from relational data.
+`kipferl` is a Python library for materializing [Pydantic](https://github.com/pydantic/pydantic) models from flat relational data.
 
 > WARNING: This project is in an early stage of development and should be used with caution.
 
@@ -77,7 +79,7 @@ models: Iterator[Author] = ModelMaterializer(model=Author, data=data).generate_m
 
 Here, the `Author` model defines a model aggregation target for the `Author.works` field; the `kipferl` planner will therefore partition the underlying data according to the "name" key and aggregate `Work` objects into a list.
 
-> Note that `kipferl` is recursive on all code paths and ergo enables materialization of arbitrarily nested and aggregated object graphs.
+> Note that `kipferl` is recursive on all code paths and ergo enables materialization of arbitrarily nested and aggregated model hierarchies.
 
 The above validates against the `Author` model and serializes to the following JSON representation:
 

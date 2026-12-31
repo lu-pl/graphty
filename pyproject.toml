@@ -1,7 +1,7 @@
 [project]
 name = "kipferl"
 version = "0.10.0"
-description = "Add your description here"
+description = "Roll flat tabular data into Pydantic models."
 readme = "README.md"
 authors = [
     { name = "Lukas Plank", email = "lupl@tuta.io" }
