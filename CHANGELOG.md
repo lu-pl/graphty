@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.11.0](https://github.com/lu-pl/graphty/compare/v0.10.0...v0.11.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* the package is now named and imported as kipferl.
+
+### Features
+
+* rename package to kipferl ([4560cb4](https://github.com/lu-pl/graphty/commit/4560cb426407167a5d4c3ef92fec9536b704c1b7))
+
+
+### Bug Fixes
+
+* **ci:** set release-please package-name to kipferl ([49d335b](https://github.com/lu-pl/graphty/commit/49d335b7f5b91248c29201c562534e89d1fff6a0))
+
+
+### Documentation
+
+* describe kipferl without graph terminology ([0032811](https://github.com/lu-pl/graphty/commit/00328111f2b683c8b01b789285e53d9ade2b4f20))
+
 ## [0.10.0](https://github.com/lu-pl/kipferl/compare/v0.9.0...v0.10.0) (2026-12-31)
 
 
