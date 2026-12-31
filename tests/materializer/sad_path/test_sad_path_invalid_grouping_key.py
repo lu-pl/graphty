@@ -1,5 +1,5 @@
 import pytest
-from graphty import ConfigDict, InvalidGroupByError, ModelMaterializer
+from kipferl import ConfigDict, InvalidGroupByError, ModelMaterializer
 from pydantic import BaseModel, Field
 
 data = [

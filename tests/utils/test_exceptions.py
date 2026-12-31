@@ -1,4 +1,4 @@
-"""Tests for graphty's custom exceptions."""
+"""Tests for kipferl's custom exceptions."""
 
 import copy
 import pickle
@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import NamedTuple, cast
 
 import pytest
-from graphty.utils.exceptions import (
+from kipferl.utils.exceptions import (
     DuplicateOutputNameError,
     GroupByColumnNotFoundError,
     InvalidGroupByError,

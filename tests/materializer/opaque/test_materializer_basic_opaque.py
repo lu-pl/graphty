@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Annotated
 
 import pytest
-from graphty import ConfigDict, ModelMaterializer, Opaque
+from kipferl import ConfigDict, ModelMaterializer, Opaque
 from inline_snapshot import snapshot
 from pydantic import BaseModel
 
@@ -217,7 +217,7 @@ def test_materalizer_opaque_basic(param):
     planner (which forwards the raw struct regardless of the field's declared
     type), not Pydantic. What happens on `generate_models()` for a
     concretely-typed opaque field without a before-validator is Pydantic's own
-    type validation behaving exactly as documented, not graphty-specific logic.
+    type validation behaving exactly as documented, not kipferl-specific logic.
     """
 
     materializer = ModelMaterializer(model=param.model, data=param.data)

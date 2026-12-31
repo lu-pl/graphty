@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Annotated
 
 import pytest
-from graphty import Collect, ConfigDict, ModelMaterializer
+from kipferl import Collect, ConfigDict, ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import BaseModel
 

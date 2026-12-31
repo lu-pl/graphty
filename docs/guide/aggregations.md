@@ -1,12 +1,12 @@
 # Aggregations
 
 Inside a [grouped model](grouping.md), every field has to turn many rows into one value.
-`graphty` picks a sensible default, and you can override it per field with an
+`kipferl` picks a sensible default, and you can override it per field with an
 `Annotated` aggregation.
 
 ```python
 from typing import Annotated
-from graphty import Collect, ConfigDict, Reduce
+from kipferl import Collect, ConfigDict, Reduce
 ```
 
 ## `Reduce`
@@ -96,7 +96,7 @@ Both are implementations of the small `Aggregation` protocol: a callable from on
 
 ```python
 import polars as pl
-from graphty import Aggregation
+from kipferl import Aggregation
 
 
 class Coalesce(Aggregation):

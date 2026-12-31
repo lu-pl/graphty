@@ -4,7 +4,7 @@ import re
 from typing import NamedTuple
 
 import pytest
-from graphty import ModelMaterializer
+from kipferl import ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import AliasChoices, BaseModel, Field, ValidationError
 

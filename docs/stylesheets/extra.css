@@ -1,24 +1,24 @@
-/* Brand colours, taken from graphty.svg */
+/* Brand colours */
 :root {
-  --graphty-navy: #0d1e39;
-  --graphty-violet: #643cdb;
-  --graphty-lilac: #a78bfa;
+  --kipferl-navy: #0d1e39;
+  --kipferl-violet: #643cdb;
+  --kipferl-lilac: #a78bfa;
 }
 
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: var(--graphty-navy);
+  --md-primary-fg-color: var(--kipferl-navy);
   --md-primary-fg-color--light: #1b3360;
   --md-primary-fg-color--dark: #07111f;
-  --md-accent-fg-color: var(--graphty-violet);
-  --md-typeset-a-color: var(--graphty-violet);
+  --md-accent-fg-color: var(--kipferl-violet);
+  --md-typeset-a-color: var(--kipferl-violet);
 }
 
 [data-md-color-scheme="slate"] {
   --md-primary-fg-color: #12172a;
   --md-primary-fg-color--light: #1d2440;
   --md-primary-fg-color--dark: #0a0d18;
-  --md-accent-fg-color: var(--graphty-lilac);
-  --md-typeset-a-color: var(--graphty-lilac);
+  --md-accent-fg-color: var(--kipferl-lilac);
+  --md-typeset-a-color: var(--kipferl-lilac);
   --md-default-bg-color: #0f1322;
 }
 
@@ -30,8 +30,9 @@
   text-align: center;
 }
 
-.gt-hero__logo {
-  width: 14rem;
+.gt-hero__name {
+  font-size: 2.5rem;
+  font-weight: 700;
 }
 
 .md-typeset .gt-hero h1 {
@@ -54,8 +55,8 @@
 }
 
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary {
-  background-color: var(--graphty-lilac);
-  border-color: var(--graphty-lilac);
+  background-color: var(--kipferl-lilac);
+  border-color: var(--kipferl-lilac);
   color: var(--md-default-bg-color);
 }
 

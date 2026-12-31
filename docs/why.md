@@ -1,4 +1,4 @@
-# Why `graphty`?
+# Why `kipferl`?
 
 ## The problem
 
@@ -10,9 +10,9 @@ That code is tedious, easy to get subtly wrong, and has to be kept in sync with 
 by hand. Developers call this the
 [object–relational impedance mismatch](https://en.wikipedia.org/wiki/Object%E2%80%93relational_impedance_mismatch).
 
-## The `graphty` way
+## The `kipferl` way
 
-With `graphty`, the model you already write for validation and your API **is** the
+With `kipferl`, the model you already write for validation and your API **is** the
 transformation. There is no second piece of code to keep in sync.
 
 Here is the same result, `Author → Work → genres`, built both ways:
@@ -59,11 +59,11 @@ Here is the same result, `Author → Work → genres`, built both ways:
     The models describe the shape, and **a separate pipeline repeats that shape by hand**.
     Add a field, rename a column or nest one level deeper, and both must change in step.
 
-=== ":material-check-circle-outline: `graphty`"
+=== ":material-check-circle-outline: `kipferl`"
 
     ```python
     from pydantic import BaseModel, Field
-    from graphty import ConfigDict, ModelMaterializer
+    from kipferl import ConfigDict, ModelMaterializer
 
 
     class Work(BaseModel):
@@ -85,11 +85,11 @@ Here is the same result, `Author → Work → genres`, built both ways:
     authors = ModelMaterializer(model=Author, data=rows).generate_models()
     ```
 
-    **One source of truth.** `graphty` reads the models and compiles the Polars plan for you.
+    **One source of truth.** `kipferl` reads the models and compiles the Polars plan for you.
 
 ## At a glance
 
-|                                   | Hand-written pipeline         | `graphty`                          |
+|                                   | Hand-written pipeline         | `kipferl`                          |
 |-----------------------------------|-------------------------------|----------------------------------|
 | Source of truth for the shape     | Models **and** pipeline       | :material-check: Models only     |
 | Adding a nested level             | Rewrite the group-by chain    | :material-check: Add a field     |
@@ -100,7 +100,7 @@ Here is the same result, `Author → Work → genres`, built both ways:
 
 ## Design principles
 
-`graphty` is deliberately small:
+`kipferl` is deliberately small:
 
 - **Stay close to Pydantic.** `ConfigDict(group_by=...)` and `list` fields as aggregation targets
   are the core extensions. Everything else is standard Pydantic: validation, aliases, validators

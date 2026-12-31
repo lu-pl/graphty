@@ -1,33 +1,33 @@
 # API reference
 
-Everything below is importable directly from the `graphty` package.
+Everything below is importable directly from the `kipferl` package.
 
 ## Materialization
 
-::: graphty.ModelMaterializer
+::: kipferl.ModelMaterializer
 
 ## Configuration
 
-::: graphty.ConfigDict
+::: kipferl.ConfigDict
 
-::: graphty.Opaque
+::: kipferl.Opaque
 
 ## Aggregations
 
-::: graphty.Aggregation
+::: kipferl.Aggregation
 
-::: graphty.Reduce
+::: kipferl.Reduce
 
-::: graphty.Collect
+::: kipferl.Collect
 
 ## Utilities
 
-::: graphty.AliasMap
+::: kipferl.AliasMap
 
 ## Exceptions
 
-::: graphty.MissingGroupByError
+::: kipferl.MissingGroupByError
 
-::: graphty.InvalidGroupByError
+::: kipferl.InvalidGroupByError
 
-::: graphty.MissingDiscriminatorError
+::: kipferl.MissingDiscriminatorError

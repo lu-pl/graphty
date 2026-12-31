@@ -1,6 +1,6 @@
 # Grouping & nesting
 
-`graphty` reads a model hierarchy as a description of how to reshape flat rows. Two ideas
+`kipferl` reads a model hierarchy as a description of how to reshape flat rows. Two ideas
 cover most of it: **nested models** and **grouping**.
 
 The examples on this page use this order data:
@@ -86,19 +86,19 @@ Inside a grouped model:
 | scalar (`int`, `str`, …)  | first value of the group, see [`Reduce`](aggregations.md#reduce) |
 | model (`Customer`)        | first value of the group                                |
 | `list[...]`               | all values of the group, deduplicated and without nulls, see [`Collect`](aggregations.md#collect) |
-| column not in the data    | ignored by `graphty`, so Pydantic defaults apply (`status` above) |
+| column not in the data    | ignored by `kipferl`, so Pydantic defaults apply (`status` above) |
 
 !!! info "`group_by` names a field, not a column"
 
     The grouping key refers to a **model field**. If that field has an
-    [alias](aliases.md), `graphty` resolves it to the right column for you.
-    It must reference a scalar field, otherwise `graphty` raises an
+    [alias](aliases.md), `kipferl` resolves it to the right column for you.
+    It must reference a scalar field, otherwise `kipferl` raises an
     [`InvalidGroupByError`](errors.md#invalidgroupbyerror).
 
 ## Nesting groups inside groups
 
-Models in a list can have their own `group_by`. `graphty` then groups recursively, one level
-per model. This is how the [`Author → Work → genres` example](../why.md#the-graphty-way)
+Models in a list can have their own `group_by`. `kipferl` then groups recursively, one level
+per model. This is how the [`Author → Work → genres` example](../why.md#the-kipferl-way)
 is built:
 
 ```python

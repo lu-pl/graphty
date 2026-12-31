@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 import pytest
-from graphty.utils.alias_map import AliasMap
+from kipferl.utils.alias_map import AliasMap
 from inline_snapshot import snapshot
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 

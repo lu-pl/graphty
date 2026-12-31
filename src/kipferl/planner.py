@@ -17,22 +17,22 @@ from pydantic import BaseModel, Discriminator, Tag
 from pydantic.fields import FieldInfo
 from typing_extensions import TypeForm, get_annotations
 
-from graphty.utils.aggregation import Aggregation, Collect, Reduce
-from graphty.utils.alias_map import AliasMap
-from graphty.utils.exceptions import (
+from kipferl.utils.aggregation import Aggregation, Collect, Reduce
+from kipferl.utils.alias_map import AliasMap
+from kipferl.utils.exceptions import (
     DuplicateOutputNameError,
     MissingDiscriminatorError,
     MissingGroupByError,
 )
-from graphty.utils.model_info import ModelInfo, ModelInfoRegistry
-from graphty.utils.type_utils import (
+from kipferl.utils.model_info import ModelInfo, ModelInfoRegistry
+from kipferl.utils.type_utils import (
     de_annotate,
     get_metadata,
     is_parametrized_list_static_type,
     is_pydantic_model_static_type,
     is_pydantic_model_union_static_type,
 )
-from graphty.utils.types import Opaque
+from kipferl.utils.types import Opaque
 
 
 class ModelUnionDispatch:

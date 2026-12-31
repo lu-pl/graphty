@@ -3,7 +3,7 @@
 from typing import NamedTuple
 
 import pytest
-from graphty import ConfigDict, ModelMaterializer
+from kipferl import ConfigDict, ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import AliasChoices, BaseModel, Field
 

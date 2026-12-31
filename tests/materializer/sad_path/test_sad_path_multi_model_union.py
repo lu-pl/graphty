@@ -3,7 +3,7 @@
 from typing import Annotated, Union
 
 import pytest
-from graphty import MissingDiscriminatorError, ModelMaterializer
+from kipferl import MissingDiscriminatorError, ModelMaterializer
 from pydantic import BaseModel
 
 

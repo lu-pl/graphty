@@ -1,12 +1,12 @@
 # Errors
 
-`graphty` checks your models while planning and raises descriptive errors for specifications it
-can't turn into a query. All of them are importable from `graphty`. Data that doesn't fit the
+`kipferl` checks your models while planning and raises descriptive errors for specifications it
+can't turn into a query. All of them are importable from `kipferl`. Data that doesn't fit the
 models raises Pydantic's usual `ValidationError` in `generate_models()`.
 
 ## `MissingGroupByError`
 
-A model has a `list` field but no `group_by` key, so `graphty` can't know which rows belong together.
+A model has a `list` field but no `group_by` key, so `kipferl` can't know which rows belong together.
 
 ```python
 class Author(BaseModel):

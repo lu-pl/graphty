@@ -4,8 +4,8 @@ from collections.abc import Iterator
 import polars as pl
 from pydantic import BaseModel
 
-from graphty.planner import LazyFramePlanner
-from graphty.utils.structlog import StructuredMessage
+from kipferl.planner import LazyFramePlanner
+from kipferl.utils.structlog import StructuredMessage
 
 logger = logging.getLogger(__name__)
 

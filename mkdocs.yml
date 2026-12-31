@@ -1,15 +1,15 @@
-site_name: graphty
+site_name: kipferl 🥐
 site_description: Materialize Pydantic object graphs from relational data.
-site_url: https://lu-pl.github.io/graphty/
+site_url: https://lu-pl.github.io/kipferl/
 site_author: Lukas Plank
-repo_url: https://github.com/lu-pl/graphty
-repo_name: lu-pl/graphty
+repo_url: https://github.com/lu-pl/kipferl
+repo_name: lu-pl/kipferl
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; Lukas Plank
 
 nav:
   - Home: index.md
-  - Why graphty?: why.md
+  - Why kipferl?: why.md
   - Getting started: getting-started.md
   - Tutorial:
       - tutorial/index.md
@@ -26,8 +26,6 @@ exclude_docs: |
 
 theme:
   name: material
-  logo: assets/graphty-t.svg
-  favicon: assets/graphty.svg
   icon:
     repo: fontawesome/brands/github
   font:
@@ -76,9 +74,9 @@ extra_css:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/lu-pl/graphty
+      link: https://github.com/lu-pl/kipferl
     - icon: fontawesome/brands/python
-      link: https://pypi.org/project/graphty/
+      link: https://pypi.org/project/kipferl/
 
 plugins:
   - search

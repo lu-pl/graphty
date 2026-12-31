@@ -5,7 +5,7 @@ import logging
 from dataclasses import dataclass
 
 import pytest
-from graphty import ConfigDict, ModelMaterializer
+from kipferl import ConfigDict, ModelMaterializer
 from inline_snapshot import snapshot
 from pydantic import BaseModel, Field
 
