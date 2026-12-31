@@ -1,3 +1,4 @@
+from collections import Counter
 from collections.abc import Callable, Iterator
 from functools import cached_property, reduce
 from itertools import chain
@@ -19,6 +20,7 @@ from typing_extensions import TypeForm, get_annotations
 from graphty.utils.aggregation import Aggregation, Collect, Reduce
 from graphty.utils.alias_map import AliasMap
 from graphty.utils.exceptions import (
+    DuplicateOutputNameError,
     MissingDiscriminatorError,
     MissingGroupByError,
 )
@@ -221,12 +223,37 @@ class LazyFramePlanner[TModel: type[BaseModel]]:
     def _compile_exprs(
         self, model: type[BaseModel], group_context: bool = False
     ) -> list[pl.Expr]:
-        # structural pl.Expr deduplication over pl.Expr.meta
-        exprs: dict[ExprMetaNameSpace, pl.Expr] = {
+        """Compile Polars expressions according to a model.
+
+        The method runs deduplication logic over the `_generate_exprs` iterator
+        and checks for unsatisfiable model definitions on the planner level.
+
+        Expressions are deduplicated by structural equality along pl.Expr.meta;
+        fields sharing a binding key (via aliasing) ergo produce a single expression.
+
+        Post-deduplication output name repetition indicates conflicting expressions for a key;
+        the model is unsatisfiable then and DuplicateOutputNameError is raised at planning time.
+
+        Note that in group contexts the grouping column is emitted by group_by itself
+        and therefore takes part in the output name check.
+        """
+        meta_exprs_map: dict[ExprMetaNameSpace, pl.Expr] = {
             expr.meta: expr
             for expr in self._generate_exprs(model=model, group_context=group_context)
         }
-        return list(exprs.values())
+
+        def output_names() -> Iterator[str]:
+            if group_context and (group_by := self.model_registry[model].group_by):
+                yield group_by
+            yield from (expr.meta.output_name() for expr in meta_exprs_map.values())
+
+        counts: Counter[str] = Counter(output_names())
+
+        match counts.most_common(n=1):
+            case [(output_name, count)] if count > 1:
+                raise DuplicateOutputNameError(model=model, output_name=output_name)
+
+        return list(meta_exprs_map.values())
 
     def _generate_exprs(
         self, model: type[BaseModel], group_context: bool = False

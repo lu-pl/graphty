@@ -65,3 +65,20 @@ class MissingDiscriminatorError(Exception):
             "Multi-Model unions must be discriminated unions. "
             f"Unable to extract discriminator for union type '{self.type_form}'."
         )
+
+
+class DuplicateOutputNameError(Exception):
+    def __init__(self, model: type[BaseModel], output_name: str) -> None:
+        self.model = model
+        self.output_name = output_name
+
+        super().__init__(model, output_name)
+
+    def __str__(self) -> str:
+        return (
+            "Planner computed conflicting expressions for output name "
+            f"'{self.output_name}' in model '{self.model.__name__}'. "
+            "The model is ambiguous: several fields resolve to the same key "
+            "but require different values, so no binding can satisfy these "
+            "field definitions."
+        )
