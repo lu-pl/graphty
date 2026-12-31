@@ -1,5 +1,5 @@
 site_name: kipferl 🥐
-site_description: Materialize Pydantic object graphs from relational data.
+site_description: Roll flat tabular data into Pydantic models.
 site_url: https://lu-pl.github.io/kipferl/
 site_author: Lukas Plank
 repo_url: https://github.com/lu-pl/kipferl

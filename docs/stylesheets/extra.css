@@ -30,19 +30,36 @@
   text-align: center;
 }
 
-.gt-hero__name {
-  font-size: 2.5rem;
-  font-weight: 700;
+.md-typeset .gt-hero h1 {
+  margin: 0;
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
 }
 
-.md-typeset .gt-hero h1 {
-  margin: 1rem 0 0.8rem;
-  font-weight: 700;
+.md-typeset .gt-hero .gt-hero__tagline {
+  margin: 0.2rem 0 1.8rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset .gt-hero .gt-hero__headline {
+  margin: 0 0 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 600;
   color: var(--md-default-fg-color);
 }
 
 .gt-hero p {
   text-wrap: balance;
+}
+
+/* Keep the body text narrower than the headline */
+.gt-hero p:not([class]) {
+  max-width: 24rem;
+  margin-inline: auto;
 }
 
 .gt-hero .md-button {
@@ -65,6 +82,11 @@
   padding: 0;
   background: transparent;
   color: inherit;
+}
+
+/* No logo: the site name "kipferl 🥐" carries the brand */
+.md-header__button.md-logo {
+  display: none;
 }
 
 /* Code and result side by side on wide screens, stretched to equal height */

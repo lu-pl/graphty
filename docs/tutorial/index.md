@@ -1,6 +1,6 @@
 # Tutorial
 
-`kipferl` is a Python library for materializing [Pydantic](https://docs.pydantic.dev) object graphs from relational data.
+`kipferl` is a Python library for materializing [Pydantic](https://docs.pydantic.dev) models from flat relational data.
 
 The core idea of `kipferl` is to utilize Pydantic models as a declarative DSL for building [Polars](https://pola.rs) query plans.
 

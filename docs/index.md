@@ -6,11 +6,13 @@ hide:
 
 <div class="gt-hero" markdown>
 
-<p class="gt-hero__name">kipferl 🥐</p>
+# kipferl 🥐
 
-# Flat tables in. Typed object graphs out.
+<p class="gt-hero__tagline">Declarative Data Pastry</p>
 
-`kipferl` turns flat rows from SQL, SPARQL, CSV or any dataframe into nested, validated [Pydantic](https://docs.pydantic.dev) objects.
+<p class="gt-hero__headline">Flat data in. Structured objects out.</p>
+
+`kipferl` turns flat rows from SQL, SPARQL, CSV or any dataframe into nested [Pydantic](https://docs.pydantic.dev) objects.
 
 You describe the shape, `kipferl` builds it.
 
