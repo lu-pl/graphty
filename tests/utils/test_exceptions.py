@@ -7,6 +7,7 @@ from typing import NamedTuple, cast
 
 import pytest
 from graphty.utils.exceptions import (
+    DuplicateOutputNameError,
     GroupByColumnNotFoundError,
     InvalidGroupByError,
     MissingDiscriminatorError,
@@ -52,6 +53,12 @@ params: list[ExceptionTestParameter] = [
         ),
         expected_message=snapshot(
             "Grouping key 'x' for 'Model1' does not reference a column in the data projection. Expected column 'a' (alias-resolved); available columns: ['y', 'z']."
+        ),
+    ),
+    ExceptionTestParameter(
+        exception=DuplicateOutputNameError(model=Model1, output_name="x"),
+        expected_message=snapshot(
+            "Planner computed conflicting expressions for output name 'x' in model 'Model1'. The model is ambiguous: several fields resolve to the same key but require different values, so no binding can satisfy these field definitions."
         ),
     ),
     ExceptionTestParameter(
