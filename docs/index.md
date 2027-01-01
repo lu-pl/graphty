@@ -10,7 +10,7 @@ hide:
 
 <p class="gt-hero__tagline">Declarative Data Pastry</p>
 
-<p class="gt-hero__headline">Flat data in. Structured objects out.</p>
+<p class="gt-hero__headline">Roll flat data into a typical shape.</p>
 
 `kipferl` turns flat rows from SQL, SPARQL, CSV or any dataframe into nested [Pydantic](https://docs.pydantic.dev) objects.
 
