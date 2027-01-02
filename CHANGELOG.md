@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.1](https://github.com/lu-pl/kipferl/compare/v0.11.0...v0.11.1) (2027-01-02)
+
+
+### Documentation
+
+* **mkdocs:** change slogan on the docs landing page ([08f8f5e](https://github.com/lu-pl/kipferl/commit/08f8f5ed73933969921b260e8400adcb4716dcc0))
+* **readme:** simplify readme and example ([6b76e2a](https://github.com/lu-pl/kipferl/commit/6b76e2ac839c5fa7718829fe4d791dec74ddbc9d))
+
 ## [0.11.0](https://github.com/lu-pl/graphty/compare/v0.10.0...v0.11.0) (2026-12-31)
 
 
